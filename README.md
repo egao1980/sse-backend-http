@@ -26,10 +26,10 @@ Part of [cl-stack](https://github.com/egao1980/cl-stack) agent-wire ([brief](htt
 
 On read error or EOF the client sleeps `(or sse-reader-retry default-ms)` milliseconds and reopens with `Last-Event-ID`. `close-sse` stops further reconnects. `sse-protocol` only parses the `retry:` field.
 
-Live dogfood (Hunchentoot + cl-stack-http / dexador):
+Live tests (loopback Hunchentoot, client on http-backend-async × libuv) are part of the test suite:
 
 ```
-sbcl --load scripts/live-sse.lisp
+cl-repo test
 ```
 
 CI: canned [`cl-repository`](https://github.com/egao1980/cl-repository) (`test-system.yml` / `setup-client` + `ci`). Deps from `ghcr.io/egao1980/cl-systems`.
