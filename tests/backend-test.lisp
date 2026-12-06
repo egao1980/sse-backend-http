@@ -11,8 +11,11 @@
 
 (defun %bind ()
   (http-server-backend-hunchentoot:use-hunchentoot-backend)
-  (setf http-protocol:*http-backend*
-        (http-backend-dexador:make-dexador-backend))
+  ;; Synchronous SEND on http-backend-async runs a loop of its own per call.
+  (setf http-backend-async:*event-backend-maker*
+        (lambda () (event-backend-libuv:make-libuv-backend))
+        http-protocol:*http-backend*
+        (http-backend-async:make-async-backend))
   (sse-backend-http:use-http-sse-backend))
 
 (defun %sse-app (handler)
