@@ -13,7 +13,9 @@
 
 (defsystem "sse-backend-http/tests"
   :depends-on ("sse-backend-http"
-               "http-backend-dexador"
+               ;; client: the stack's HTTP backend (async × libuv)
+               "http-backend-async"
+               "event-backend-libuv"
                "http-server-backend-hunchentoot"
                "rove"
                "usocket")
