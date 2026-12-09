@@ -1,7 +1,7 @@
 (defsystem "sse-backend-http"
   :version "0.1.2"
   :description "http-protocol client backend for sse-protocol"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("sse-protocol" "http-protocol")
   :properties (:cl-repo (:ci (:with ("dissect"))))
