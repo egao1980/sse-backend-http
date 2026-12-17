@@ -1,9 +1,10 @@
 (defsystem "sse-backend-http"
-  :version "0.1.2"
+  :version "0.2.0"
   :description "http-protocol client backend for sse-protocol"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("sse-protocol" "http-protocol")
+  :depends-on ((:version "sse-protocol" "0.2.0") "http-protocol" "mime-protocol"
+               "concurrency-protocol" "quri")
   :properties (:cl-repo (:ci (:with ("dissect"))))
   :serial t
   :pathname "src"
@@ -18,7 +19,10 @@
                "event-backend-libuv"
                "http-server-backend-hunchentoot"
                "rove"
-               "usocket")
+               "usocket"
+               "trivial-gray-streams"
+               "bordeaux-threads"
+               "encoding-protocol")
   :pathname "tests"
   :serial t
   :components ((:file "package")

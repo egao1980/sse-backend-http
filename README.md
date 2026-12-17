@@ -24,7 +24,14 @@ Part of [cl-stack](https://github.com/egao1980/cl-stack) agent-wire ([brief](htt
 (sse-backend-http:open-sse-with-reconnect url :default-retry 50 :reconnect-limit 1)
 ```
 
-On read error or EOF the client sleeps `(or sse-reader-retry default-ms)` milliseconds and reopens with `Last-Event-ID`. `close-sse` stops further reconnects. `sse-protocol` only parses the `retry:` field.
+On read error or EOF the client waits `(or sse-reader-retry default-ms)` milliseconds and reopens the same URL, with the same headers and `Last-Event-ID`. `sse-protocol` only parses the `retry:` field.
+
+0.2.0 (WHATWG rules):
+
+- The wait is kept within `*sse-reconnect-min-ms*` (100) and `*sse-reconnect-max-ms*` (60000), so `retry: 0` cannot make a tight loop and a huge `retry:` cannot park the reader. It doubles for each reconnect in a row that brought no event. `close-sse` from another thread wakes a waiting reader at once.
+- Only `200` with a `text/event-stream` Content-Type is a stream. `204` ends the connection quietly (no reconnect; `open-sse` gives a connection with no events). Anything else signals `sse-error`, on the first open and on a reconnect (which then ends the connection). The response is closed before the error.
+- Error reports show the URL without userinfo, query or fragment.
+- A reconnect always goes back to the URL you gave; a redirect to another origin never carries `Authorization` (the HTTP backend drops it).
 
 Live tests (loopback Hunchentoot, client on http-backend-async × libuv) are part of the test suite:
 
