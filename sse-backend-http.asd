@@ -18,7 +18,8 @@
                "http-backend-async"
                "event-backend-libuv"
                "http-server-backend-hunchentoot"
-               "rove"
+               (:version "rove" "0.15.1")
+               (:version "rove-fixtures" "0.1.2")
                "usocket"
                "trivial-gray-streams"
                "bordeaux-threads"
