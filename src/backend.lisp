@@ -74,11 +74,8 @@
   "T when RES's Content-Type is text/event-stream (parameters allowed)."
   (let ((value (http-protocol:response-header res "content-type")))
     (and (stringp value)
-         (let ((type (handler-case (mime-protocol:parse-media-type value)
-                       (mime-protocol:mime-parse-error () nil))))
-           (and type
-                (string-equal "text" (mime-protocol:media-type-type type))
-                (string-equal "event-stream" (mime-protocol:media-type-subtype type)))))))
+         (handler-case (mime-protocol:media-type-match-p value "text/event-stream")
+           (mime-protocol:mime-parse-error () nil)))))
 
 (defun %open-sse-once (url &key last-event-id headers timeout (method :get) content)
   "Request URL. → SSE-CONNECTION, or NIL for 204 No Content (WHATWG: stop).

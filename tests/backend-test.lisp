@@ -216,11 +216,14 @@
 ;;; #13: a refused answer is closed before the error.
 
 (deftest-parametrize refused-answer-closed
-    ((status content-type) :ids ("503" "404" "200-html" "200-no-type" "201")
+    ((status content-type)
+     :ids ("503" "404" "200-html" "200-no-type" "200-unparsable" "200-text-wildcard" "201")
      (503 "text/plain")
      (404 "text/plain")
      (200 "text/html")
      (200 nil)
+     (200 "garbage")
+     (200 "text/*")
      (201 "text/event-stream"))
   (with-fake-http (http (list status content-type (format nil "data: x~%~%")))
     (ok (signals (sse-protocol:open-sse "http://127.0.0.1:9/sse") 'sse-protocol:sse-error))
