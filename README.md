@@ -30,6 +30,7 @@ On read error or EOF the client waits `(or sse-reader-retry default-ms)` millise
 
 - The wait is kept within `*sse-reconnect-min-ms*` (100) and `*sse-reconnect-max-ms*` (60000), so `retry: 0` cannot make a tight loop and a huge `retry:` cannot park the reader. It doubles for each reconnect in a row that brought no event. `close-sse` from another thread wakes a waiting reader at once.
 - Only `200` with a `text/event-stream` Content-Type is a stream. `204` ends the connection quietly (no reconnect; `open-sse` gives a connection with no events). Anything else signals `sse-error`, on the first open and on a reconnect (which then ends the connection). The response is closed before the error.
+  The type check is `mime-protocol:media-type-match-p` (case-insensitive, parameters ignored; an unparsable value is refused) since 0.2.1.
 - Error reports show the URL without userinfo, query or fragment.
 - A reconnect always goes back to the URL you gave; a redirect to another origin never carries `Authorization` (the HTTP backend drops it).
 
